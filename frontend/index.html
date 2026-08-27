@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TravelMate AI — Your AI Travel Planner</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-icon">✈️</span>
+      <span class="brand-name">TravelMate <span class="brand-accent">AI</span></span>
+    </div>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home">Home</button>
+      <button class="nav-link" data-view="planner">Plan a Trip</button>
+      <button class="nav-link" data-view="chat">AI Chat</button>
+      <button class="nav-link" data-view="mytrips">My Trips</button>
+    </nav>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<!-- Mobile nav drawer -->
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+  <button class="nav-link" data-view="home">🏠 Home</button>
+  <button class="nav-link" data-view="planner">🗺️ Plan a Trip</button>
+  <button class="nav-link" data-view="chat">💬 AI Chat</button>
+  <button class="nav-link" data-view="mytrips">📅 My Trips</button>
+</nav>
+
+<div class="app-shell">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" aria-label="Quick actions">
+    <button class="side-btn" data-action="new-trip">
+      <span class="side-icon">➕</span><span>New Trip</span>
+    </button>
+    <button class="side-btn" data-view="planner">
+      <span class="side-icon">🗺️</span><span>Plan a Trip</span>
+    </button>
+    <button class="side-btn" data-view="chat">
+      <span class="side-icon">💬</span><span>AI Chat</span>
+    </button>
+    <button class="side-btn" data-view="mytrips">
+      <span class="side-icon">📅</span><span>My Itinerary</span>
+    </button>
+    <button class="side-btn" data-view="saved">
+      <span class="side-icon">❤️</span><span>Saved Trips</span>
+    </button>
+    <button class="side-btn" data-action="settings">
+      <span class="side-icon">⚙️</span><span>Settings</span>
+    </button>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- ===================== HOME / HERO VIEW ===================== -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Plan Your Perfect Trip <span class="brand-accent">with AI</span></h1>
+          <p class="hero-sub">Tell TravelMate your destination, dates and preferences — and let AI organize your journey. مرحباً بك في مخطط رحلاتك الذكي.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-view="planner">Start Planning</button>
+            <button class="btn btn-secondary" data-view="chat">Chat with TravelMate</button>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card card-float-1">🗺️ Istanbul, TR<br><small>5 days planned</small></div>
+          <div class="hero-card card-float-2">☀️ Dubai, AE<br><small>Sunny, 32°C</small></div>
+          <div class="hero-card card-float-3">🍽️ Local favorites<br><small>12 spots saved</small></div>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🧭</span>
+          <h3>Smart Itineraries</h3>
+          <p>Day-by-day plans tailored to your interests and pace.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">💬</span>
+          <h3>Chat Anytime</h3>
+          <p>Ask questions, tweak plans, or get quick travel tips.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">💰</span>
+          <h3>Budget Aware</h3>
+          <p>Plans that respect your budget, from backpacking to luxury.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TRIP PLANNER VIEW ===================== -->
+    <section class="view" id="view-planner">
+      <div class="section-header">
+        <h2>Where are you going?</h2>
+        <p class="section-sub">Fill in your trip details and let AI build your itinerary.</p>
+      </div>
+
+      <form class="planner-form" id="plannerForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="destination">Destination</label>
+            <input type="text" id="destination" name="destination" placeholder="e.g. Dubai, Riyadh, Istanbul, Paris" required />
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="startDate">Start Date</label>
+            <input type="date" id="startDate" name="startDate" />
+          </div>
+          <div class="form-group">
+            <label for="endDate">End Date</label>
+            <input type="date" id="endDate" name="endDate" />
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="travelers">Number of Travelers</label>
+            <select id="travelers" name="travelers">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5+">5+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="budget">Budget</label>
+            <select id="budget" name="budget">
+              <option value="Budget">Budget</option>
+              <option value="Moderate" selected>Moderate</option>
+              <option value="Luxury">Luxury</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Travel Style <span class="label-hint">(select any)</span></label>
+            <div class="style-chips" id="styleChips">
+              <button type="button" class="chip" data-style="Relaxation">🏖️ Relaxation</button>
+              <button type="button" class="chip" data-style="Adventure">🧗 Adventure</button>
+              <button type="button" class="chip" data-style="Family">👨‍👩‍👧 Family</button>
+              <button type="button" class="chip" data-style="Food">🍜 Food</button>
+              <button type="button" class="chip" data-style="Shopping">🛍️ Shopping</button>
+              <button type="button" class="chip" data-style="Culture">🏛️ Culture</button>
+              <button type="button" class="chip" data-style="Business">💼 Business</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="preferences">Additional Preferences</label>
+            <textarea id="preferences" name="preferences" rows="3" placeholder="Tell us anything else about your trip... e.g. I prefer quiet hotels, local restaurants and activities suitable for families."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-large" id="generateTripBtn">
+          ✨ Generate My Trip
+        </button>
+      </form>
+
+      <!-- Trip result appears here -->
+      <div class="trip-result" id="tripResult" hidden></div>
+    </section>
+
+    <!-- ===================== AI CHAT VIEW ===================== -->
+    <section class="view" id="view-chat">
+      <div class="chat-panel">
+        <div class="chat-panel-header">
+          <div>
+            <h2>TravelMate AI</h2>
+            <p class="section-sub">Your personal travel assistant</p>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="empty-state" id="chatEmptyState">
+            <span class="empty-icon">🧳</span>
+            <h3>Ready when you are</h3>
+            <p>Ask about destinations, itineraries, packing lists, or anything travel-related.</p>
+          </div>
+        </div>
+
+        <div class="quick-suggestions" id="quickSuggestions">
+          <button class="suggestion-chip">Plan a trip to Dubai</button>
+          <button class="suggestion-chip">Best places in Istanbul</button>
+          <button class="suggestion-chip">Create a 5-day itinerary</button>
+          <button class="suggestion-chip">What should I pack?</button>
+        </div>
+
+        <form class="chat-input-row" id="chatForm">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Type your message... (English or العربية)"
+            aria-label="Chat message"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary send-btn" id="sendBtn" aria-label="Send message">
+            <span class="send-label">Send</span>
+            <span class="send-icon">➤</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== MY TRIPS VIEW ===================== -->
+    <section class="view" id="view-mytrips">
+      <div class="section-header">
+        <h2>My Trips</h2>
+        <p class="section-sub">Trips you've generated will appear here.</p>
+      </div>
+      <div id="myTripsList" class="trips-grid"></div>
+      <div class="empty-state" id="myTripsEmpty">
+        <span class="empty-icon">🧭</span>
+        <h3>No trips yet</h3>
+        <p>Your planned trips will appear here.</p>
+        <button class="btn btn-primary" data-view="planner">Plan Your First Trip</button>
+      </div>
+    </section>
+
+    <!-- ===================== SAVED TRIPS VIEW ===================== -->
+    <section class="view" id="view-saved">
+      <div class="section-header">
+        <h2>Saved Trips</h2>
+        <p class="section-sub">Your favorite itineraries, saved for later.</p>
+      </div>
+      <div id="savedTripsList" class="trips-grid"></div>
+      <div class="empty-state" id="savedTripsEmpty">
+        <span class="empty-icon">❤️</span>
+        <h3>No saved trips yet</h3>
+        <p>Save your favorite itineraries and find them here.</p>
+      </div>
+    </section
+
+  </main>
+</div>
+
+<!-- Toast for connection errors etc -->
+<div class="toast" id="toast" role="alert" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
