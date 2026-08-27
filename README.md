@@ -1,7 +1,7 @@
-# ✈️ TravelMate AI
+# ✈️ TravelMate AI  
 
 TravelMate AI is a simple AI-powered travel planning assistant that helps users create personalized travel itineraries based on their destination, dates, budget, number of travelers, and travel preferences.
-
+🌐 **Live Demo:** https://travelmate-ai-qt9s.onrender.com
 ## 🌟 Features
 
 - 🗺️ AI-powered trip planning
