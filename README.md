@@ -23,6 +23,15 @@ TravelMate AI is a simple AI-powered travel planning assistant that helps users 
 - JavaScript
 - Git & GitHub
 
+  ## 🎓 Training
+
+This project was developed as part of a training course provided by **[SDAIA Academy](https://github.com/SDAIAAcademy)**.
+
+The course provided practical training in AI development, prompting, APIs, and building AI-powered applications.
+
+🔗 **SDAIA Academy GitHub:** https://github.com/SDAIAAcademy
+
+
 ## 📁 Project Structure
 
 ```text
